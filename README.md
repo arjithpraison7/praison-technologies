@@ -22,6 +22,18 @@ Domain: `www.praisontechnologies.eu.cc` (`public/CNAME`), DNS on Cloudflare.
 The contact form has no backend: it opens the visitor's mail app with the
 message pre-filled, addressed to `info@praisontechnologies.eu.cc`.
 
+## Showcase & tools
+
+- `/showcase/quiz-buzzer/` — the Bible Quiz Buzzer prototype with an interactive
+  3D model (STLs in `public/models/quiz-buzzer/`, exported from the private
+  `praison-hardware` repo at web resolution).
+- `/tools/enclosure/` — Enclosure Generator: parametric 3D-printable cases,
+  built in the browser with manifold-3d (WASM CSG) + three.js; STL download and
+  share links. Geometry in `src/lib/enclosure.ts`, presets at the top.
+  `npm run copy-wasm` (run automatically before dev/build) copies the WASM into
+  `public/wasm/` (gitignored).
+- Card images in `public/showcase/` are cropped screenshots of those viewers.
+
 ## Structure
 
 ```

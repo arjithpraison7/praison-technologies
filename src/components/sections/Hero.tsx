@@ -33,10 +33,10 @@ export default function Hero() {
             Get in touch
           </a>
           <a
-            href="#work"
+            href="#showcase"
             className="rounded-full border border-border px-6 py-3 text-center text-sm font-medium text-foreground transition-colors hover:bg-surface"
           >
-            See our work
+            See what we build
           </a>
         </div>
       </div>

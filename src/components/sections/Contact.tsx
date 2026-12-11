@@ -41,7 +41,7 @@ export default function Contact() {
       <div className="mx-auto max-w-6xl px-6 py-24">
         <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
           <div>
-            <span className="font-mono text-xs text-accent">05 — Contact</span>
+            <span className="font-mono text-xs text-accent">06 — Contact</span>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
               Say hello.
             </h2>

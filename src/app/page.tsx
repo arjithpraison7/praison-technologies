@@ -1,5 +1,6 @@
 import Hero from "@/components/sections/Hero";
 import Services from "@/components/sections/Services";
+import Showcase from "@/components/sections/Showcase";
 import Portfolio from "@/components/sections/Portfolio";
 import Roadmap from "@/components/sections/Roadmap";
 import About from "@/components/sections/About";
@@ -10,6 +11,7 @@ export default function Home() {
     <>
       <Hero />
       <Services />
+      <Showcase />
       <Portfolio />
       <Roadmap />
       <About />

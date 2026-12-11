@@ -22,7 +22,7 @@ export default function About() {
       <div className="mx-auto max-w-6xl px-6 py-24">
         <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
           <div>
-            <span className="font-mono text-xs text-accent">04 — About</span>
+            <span className="font-mono text-xs text-accent">05 — About</span>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
               From code to things you can hold.
             </h2>

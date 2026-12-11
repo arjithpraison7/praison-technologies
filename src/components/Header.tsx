@@ -5,10 +5,11 @@ import Link from "next/link";
 import Logo from "@/components/Logo";
 
 const NAV_LINKS = [
-  { href: "#stacks", label: "Stacks" },
-  { href: "#work", label: "Work" },
-  { href: "#roadmap", label: "Roadmap" },
-  { href: "#about", label: "About" },
+  { href: "/#stacks", label: "Stacks" },
+  { href: "/#showcase", label: "Showcase" },
+  { href: "/tools/enclosure/", label: "Tools" },
+  { href: "/#work", label: "Work" },
+  { href: "/#about", label: "About" },
 ];
 
 export default function Header() {
@@ -23,22 +24,22 @@ export default function Header() {
 
         <nav className="hidden items-center gap-8 md:flex">
           {NAV_LINKS.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
               className="text-sm text-muted transition-colors hover:text-foreground"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
-        <a
-          href="#contact"
+        <Link
+          href="/#contact"
           className="hidden rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background transition-opacity hover:opacity-90 md:inline-block"
         >
           Get in touch
-        </a>
+        </Link>
 
         <button
           type="button"
@@ -65,22 +66,22 @@ export default function Header() {
       {open && (
         <nav className="flex flex-col gap-1 border-t border-border px-6 py-4 md:hidden">
           {NAV_LINKS.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
               className="rounded-md px-2 py-2.5 text-sm text-muted hover:bg-surface hover:text-foreground"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
-          <a
-            href="#contact"
+          <Link
+            href="/#contact"
             onClick={() => setOpen(false)}
             className="mt-2 rounded-full bg-foreground px-4 py-2.5 text-center text-sm font-medium text-background"
           >
             Get in touch
-          </a>
+          </Link>
         </nav>
       )}
     </header>

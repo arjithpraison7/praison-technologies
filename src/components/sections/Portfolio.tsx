@@ -38,7 +38,7 @@ export default function Portfolio() {
     <section id="work" className="border-b border-border">
       <div className="mx-auto max-w-6xl px-6 py-24">
         <div className="mb-14 max-w-2xl">
-          <span className="font-mono text-xs text-accent">02 — Work</span>
+          <span className="font-mono text-xs text-accent">03 — Work</span>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
             Projects
           </h2>
