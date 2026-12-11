@@ -9,6 +9,7 @@ export const CONTACT_EMAIL = "info@praisontechnologies.eu.cc";
 
 export default function Contact() {
   const [sent, setSent] = useState(false);
+  const [error, setError] = useState("");
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -16,6 +17,16 @@ export default function Contact() {
     const name = String(data.get("name") ?? "").trim();
     const email = String(data.get("email") ?? "").trim();
     const message = String(data.get("message") ?? "").trim();
+
+    if (!name || !email || !message) {
+      setError("Please fill in your name, email and message.");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setError("That email address doesn't look right.");
+      return;
+    }
+    setError("");
 
     const subject = `Message from ${name}`;
     const body = `${message}\n\n— ${name} (${email})`;
@@ -78,34 +89,53 @@ export default function Contact() {
             >
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="flex flex-col gap-1.5 text-sm">
-                  Name
+                  <span>
+                    Name <span className="text-accent" aria-hidden="true">*</span>
+                  </span>
                   <input
                     type="text"
                     name="name"
                     required
+                    aria-required="true"
                     className="rounded-lg border border-border bg-surface-2 px-3.5 py-2.5 text-sm text-foreground outline-none focus:border-accent"
                   />
                 </label>
                 <label className="flex flex-col gap-1.5 text-sm">
-                  Email
+                  <span>
+                    Email <span className="text-accent" aria-hidden="true">*</span>
+                  </span>
                   <input
                     type="email"
                     name="email"
                     required
+                    aria-required="true"
                     className="rounded-lg border border-border bg-surface-2 px-3.5 py-2.5 text-sm text-foreground outline-none focus:border-accent"
                   />
                 </label>
               </div>
 
               <label className="flex flex-col gap-1.5 text-sm">
-                Message
+                <span>
+                  Message <span className="text-accent" aria-hidden="true">*</span>
+                </span>
                 <textarea
                   name="message"
                   required
+                  aria-required="true"
                   rows={5}
                   className="resize-none rounded-lg border border-border bg-surface-2 px-3.5 py-2.5 text-sm text-foreground outline-none focus:border-accent"
                 />
               </label>
+
+              {error && (
+                <p role="alert" className="text-sm text-red-400">
+                  {error}
+                </p>
+              )}
+
+              <p className="text-xs text-muted">
+                <span className="text-accent">*</span> Required
+              </p>
 
               <button
                 type="submit"
