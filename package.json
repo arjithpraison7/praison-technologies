@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "copy-wasm": "cp node_modules/manifold-3d/manifold.js node_modules/manifold-3d/manifold.wasm public/wasm/",
+    "copy-wasm": "mkdir -p public/wasm && cp node_modules/manifold-3d/manifold.js node_modules/manifold-3d/manifold.wasm public/wasm/",
     "predev": "npm run copy-wasm",
     "prebuild": "npm run copy-wasm"
   },
