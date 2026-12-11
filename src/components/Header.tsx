@@ -5,7 +5,7 @@ import Link from "next/link";
 import Logo from "@/components/Logo";
 
 const NAV_LINKS = [
-  { href: "#services", label: "Services" },
+  { href: "#stacks", label: "Stacks" },
   { href: "#work", label: "Work" },
   { href: "#roadmap", label: "Roadmap" },
   { href: "#about", label: "About" },

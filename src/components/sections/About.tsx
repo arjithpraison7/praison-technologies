@@ -1,13 +1,13 @@
 const POINTS = [
   {
-    title: "Full-stack by default",
+    title: "Full-stack, literally",
     description:
-      "One team across web, mobile and backend, so the pieces are designed to fit together instead of being stitched together after the fact.",
+      "Software, electronics and the printed enclosure around them are designed together, instead of being stitched together after the fact.",
   },
   {
-    title: "Built to run a real business",
+    title: "Built to be used",
     description:
-      "Payments, inventory, settlement, multi-language content — the operational detail that makes software usable day to day, not just at launch.",
+      "Payments and inventory, sensors and firmware updates, parts that fit — the detail that makes things work day to day, not just in a demo.",
   },
   {
     title: "Direct and hands-on",
@@ -24,12 +24,13 @@ export default function About() {
           <div>
             <span className="font-mono text-xs text-accent">04 — About</span>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-              Software built to be used.
+              From code to things you can hold.
             </h2>
             <p className="mt-4 text-muted">
-              Praison Technologies builds production software that has to
-              actually work — from the storefront a customer sees to the
-              admin tools that run operations behind it.
+              Praison Technologies builds things that have to actually work —
+              from the storefront a customer sees and the admin tools behind
+              it, to the circuit board, firmware and 3D-printed case of a
+              device on someone&apos;s desk.
             </p>
           </div>
 

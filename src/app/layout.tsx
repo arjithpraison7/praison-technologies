@@ -15,9 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Praison Technologies — Custom software, built right.",
+  title: "Praison Technologies — Software, hardware & 3D printing",
   description:
-    "Praison Technologies builds web apps, mobile apps and back-office systems — from customer-facing storefronts to the operations that run behind them.",
+    "Praison Technologies works across three stacks — software, embedded hardware and 3D printing & design — from web and mobile apps to custom electronics, enclosures and one-of-a-kind gifts.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
