@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Praison Technologies — marketing site
 
-## Getting Started
+The company website for Praison Technologies: services, portfolio, product
+roadmap and a contact form.
 
-First, run the development server:
+## Quick start
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Next.js 16 (App Router) · TypeScript · Tailwind v4, built as a **static
+export** (`output: "export"` → `out/`) and deployed to GitHub Pages by
+`.github/workflows/deploy.yml` on every push to `main`.
 
-## Learn More
+Domain: `www.praisontechnologies.eu.cc` (`public/CNAME`), DNS on Cloudflare.
+The contact form has no backend: it opens the visitor's mail app with the
+message pre-filled, addressed to `info@praisontechnologies.eu.cc`.
 
-To learn more about Next.js, take a look at the following resources:
+## Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+src/app/            layout, page, globals.css, the contact Server Action
+src/components/      Header, Footer, Logo
+src/components/sections/   Hero, Services, Portfolio, Roadmap, About, Contact
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Each homepage section is one component in `src/components/sections/`, in
+the order it renders on `src/app/page.tsx`.
 
-## Deploy on Vercel
+## Content to revisit
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Contact email** — `info@praisontechnologies.eu.cc` (constant in
+  `Contact.tsx`, also in `Footer.tsx`) only works once Cloudflare Email
+  Routing forwards it to a real inbox.
+- **Contact form delivery** — mailto only. For a real form, post to a form
+  endpoint (e.g. Apps Script → Sheet, or a Cloudflare Worker).
+- **Portfolio case studies** (`Portfolio.tsx`) — copy for Smart Eco Mart and
+  Eddy Schuhmeister is written from each project's own README. Update it if
+  the engagement details change.
+- **Roadmap** (`Roadmap.tsx`) — Church ERM and Hospital Patient Management &
+  ERM are listed as "In development." Update the status badges once either
+  ships or is dropped.
